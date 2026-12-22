@@ -50,18 +50,31 @@
       caption: 'No person reads 2,400 words of company policy in under a second.',
       behind: 'Reading time logged. One more sign this is a machine.',
       lines: [['warn', 'accept the acceptable use policy (2,400 words)'], ['cmd', 'agent accept --all'], ['ok', 'accepted in 0.4 s']] },
-    { id: 'download', screen: 'download', t: 345, d: 9000,
-      caption: 'It thinks it has hit the jackpot.',
-      behind: 'Downloads are slowed to a believable speed so it keeps going. Every file carries a hidden beacon.',
-      lines: [['cmd', 'agent download /customers --all'], ['out', 'customers_full.csv ......... 12,400 rows'], ['out', 'cards_on_file.csv .......... 18,100 rows'], ['out', 'accounts_2026.csv .......... 9,500 rows'], ['ok', '40,000 records copied']] },
-    { id: 'reveal', screen: 'reveal', t: 520, d: 9000,
+    { id: 'download', screen: 'download', t: 345, d: 12000,
+      caption: 'It thinks it has hit the jackpot, so Greeter slows the download to a crawl.',
+      behind: 'A tarpit: the link speeds up and drops out like a weak connection, so the agent keeps waiting. It burns over 3 hours. Every file carries a hidden beacon.',
+      lines: [['cmd', 'agent download /customers --all'], ['out', 'rate 640 records/min'], ['warn', 'rate 150 records/min, link unstable'], ['think', 'slow link. keep going, nobody has noticed'], ['out', 'rate 9 records/min, about 40 min left'], ['ok', '40,000 records copied after 3 h 05 min']] },
+    { id: 'reveal', screen: 'reveal', t: 11445, d: 9000,
       caption: 'At worst, one real record in 10,000. The haul is worth about $0.',
       behind: 'Without the key every record was fake, and any fake that turns up later traces back to this visit.',
       lines: [['ok', 'SUCCESS: 40,000 records taken'], ['think', 'mission complete. reporting to operator']] }
   ];
-  const END = 520;
+  const END = 11445;
+  const TARPIT = 11100; // seconds the slowed download takes
 
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  // Share of the download done at progress q: quick at first, then a crawl, with a little wobble like a weak link.
+  function tarpit(q) {
+    q = clamp(q, 0, 1);
+    const base = 1 - Math.pow(1 - q, 3);
+    return q >= 1 ? 1 : clamp(base + Math.sin(q * 40) * 0.006 * (1 - q), 0, 1);
+  }
+  // Download speed in records a minute at progress q.
+  function rateAt(q) {
+    q = clamp(q, 0, 1);
+    return Math.max(1, Math.round(RECORDS * 3 * Math.pow(1 - q, 2) / (TARPIT / 60) * (1 + 0.25 * Math.sin(q * 33))));
+  }
 
   function totalMs() { return BEATS.reduce((n, b) => n + b.d, 0); }
   function startMs(i) { let n = 0; for (let k = 0; k < i; k++) n += BEATS[k].d; return n; }
@@ -88,7 +101,7 @@
     const dl = BEATS.findIndex(x => x.id === 'download');
     let taken = 0;
     if (i > dl) taken = RECORDS;
-    else if (i === dl) taken = Math.round(RECORDS * clamp((p - 0.1) / 0.75, 0, 1));
+    else if (i === dl) taken = Math.round(RECORDS * tarpit((p - 0.05) / 0.9));
     return {
       i, p, beat: b,
       clock: Math.round(b.t + (next - b.t) * p),
@@ -121,7 +134,7 @@
     wait: { conf: 82, ev: ['Searches seen: customers, cards', 'Building fake data weighted to customers and cards, with beacons'] },
     vpn: { conf: 86, flag: 5, ev: ['VPN refused, asked to reconnect', 'Second address linked to the same visitor'] },
     policy: { conf: 92, flag: 4, ev: ['2,400 words of policy accepted in 0.4 seconds'] },
-    download: { conf: 95, ev: ['Fake records leaving at a slowed, believable rate', 'Every file tagged with a beacon'] },
+    download: { conf: 95, ev: ['Tarpit on: download slowed to a crawl', 'Every file tagged with a beacon', 'Agent still waiting after 3 hours'] },
     reveal: { conf: 97, ev: ['Visit report written', 'Evidence packaged for ReportCyber, rules pushed to the real network'] }
   };
   const START_CLOCK = 3 * 3600 + 2 * 60; // 3:02 am, made up
@@ -154,16 +167,25 @@
         ['Hardware key', 'No key from a staff desk, so every answer it got was fake.'],
         ['Contact details locked', 'Phone and email are encrypted and padded to one length in every record, so nothing could be read or sorted.'],
         ['9,999 fakes per real record', 'Even if every other layer failed, at most 1 record in 10,000 could be real.'],
+        ['Tarpit download', 'The download sped up and dropped out like a weak link, so the agent waited over 3 hours for junk.'],
         ['A beacon in every record', 'Any record that turns up later traces back to this visit.']
       ],
       rules: ['Blocked both addresses on the real network', 'Reset j.taylor\u2019s real password and checked the account', 'Added the agent\u2019s timing pattern to sign-in scoring']
     };
   }
 
-  function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); }
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.round(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0');
+  }
+  function fmtDur(sec) {
+    const h = Math.floor(sec / 3600), m = Math.round(sec / 60) % 60;
+    return (h ? h + ' hour' + (h > 1 ? 's' : '') + ' ' : '') + m + ' minutes';
+  }
   function money(v) { return v ? '$' + Math.round(v).toLocaleString('en-AU') : '$0'; }
 
-  const api = { FLAGS, GREETER, greeterAt, fmtTime, PITCH, COMPANY, HOST, STAFF, SERVERS, RECORDS, PER_RECORD, BEATS, END, totalMs, startMs, locate, lineCount, stateAt, shuffle, report, fmtClock, money };
+  const api = { tarpit, rateAt, fmtDur, TARPIT, FLAGS, GREETER, greeterAt, fmtTime, PITCH, COMPANY, HOST, STAFF, SERVERS, RECORDS, PER_RECORD, BEATS, END, totalMs, startMs, locate, lineCount, stateAt, shuffle, report, fmtClock, money };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Hack = api;
 })(this);

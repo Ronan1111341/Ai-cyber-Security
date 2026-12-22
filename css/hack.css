@@ -175,6 +175,9 @@ body.hk-on #blurb{display:none}
 .rep-m li{counter-increment:m;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;font-size:13px;color:var(--mute);line-height:1.4}
 .rep-m li::before{content:counter(m);grid-row:1/3;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:#123b3d;color:var(--teal);border:1px solid var(--teal2)}
 .rep-m b{color:var(--ink);font-weight:600}
+.rep-line{margin:12px 0 0;padding:9px 12px;border-radius:10px;border:1px solid rgba(245,176,65,.35);background:rgba(245,176,65,.06);font-size:12.5px;color:var(--mute)}
+.rep-line b{color:var(--amber)}
+.rep-m{gap:4px}
 
 @media(max-width:1200px){
   .hk-do{grid-template-columns:repeat(3,minmax(0,1fr))}

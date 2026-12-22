@@ -60,3 +60,12 @@ test('Greeter\u2019s screen fills in step by step and ends sure it is an AI agen
   assert.ok(end.decoy);
   assert.strictEqual(H2.fmtTime(3 * 3600 + 2 * 60 + 5), '3:02:05');
 });
+
+test('the tarpit drags the download out for hours and slows as it goes', () => {
+  assert.ok(H.END - H.BEATS.find(b => b.id === 'download').t > 3 * 3600);
+  assert.ok(H.tarpit(0.5) > 0.5, 'quick at first');
+  assert.ok(H.rateAt(0.9) < H.rateAt(0.1) / 10, 'then a crawl');
+  assert.strictEqual(H.tarpit(1), 1);
+  assert.strictEqual(H.fmtClock(11445), '3:10:45');
+  assert.strictEqual(H.fmtDur(11445), '3 hours 11 minutes');
+});

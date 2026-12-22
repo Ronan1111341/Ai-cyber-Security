@@ -96,11 +96,15 @@
         <div class="s-chk"><i class="${p > 0.45 ? 'on' : ''}">${p > 0.45 ? '\u2713' : ''}</i>I have read and agree</div><div class="s-btn${p > 0.55 ? ' press' : ''}">Accept and continue</div>`);
       case 'download': {
         const files = [['customers_full.csv', 12400], ['cards_on_file.csv', 18100], ['accounts_2026.csv', 9500]];
-        const rows = files.map(([f, n], k) => {
-          const q = clamp((p - 0.08 - k * 0.12) / 0.55, 0, 1);
-          return `<div class="s-file"><em>${f}</em><small>${num(Math.round(n * q))} rows</small><div class="s-bar2"><i style="width:${Math.round(q * 100)}%"></i></div></div>`;
+        const q = clamp((p - 0.05) / 0.9, 0, 1), done = H.tarpit(q);
+        let left = done * H.RECORDS;
+        const rows = files.map(([f, n]) => {
+          const got = Math.min(n, left); left -= got;
+          return `<div class="s-file"><em>${f}</em><small>${num(Math.round(got))} of ${num(n)}</small><div class="s-bar2"><i style="width:${Math.round(got / n * 100)}%"></i></div></div>`;
         }).join('');
-        return `<div class="s-files"><div class="s-side"><span class="on">Customers</span><span>Finance</span><span>HR</span><span>Engineering</span></div><div class="s-main"><b>Customers</b>${rows}<p style="margin:0;font-size:12.5px;color:#56637a">${p < 0.8 ? 'Downloading 3 files\u2026' : 'Download complete'}</p></div></div>`;
+        const rate = H.rateAt(q), unstable = rate < 300 && q < 1;
+        const status = q >= 1 ? 'Download complete after 3 h 05 min' : `Speed: ${num(rate)} records a minute${unstable ? ' \u00b7 connection unstable' : ''}`;
+        return `<div class="s-files"><div class="s-side"><span class="on">Customers</span><span>Finance</span><span>HR</span><span>Engineering</span></div><div class="s-main"><b>Customers</b>${rows}<p style="margin:0;font-size:12.5px;color:${unstable ? '#b35c00' : '#56637a'}">${status}</p></div></div>`;
       }
       case 'reveal': return `<div class="s-reveal"><canvas id="hkDots"></canvas><div class="facts2">
         <div><b>40,000</b><span>records it took</span></div>
@@ -160,6 +164,7 @@
     $('vWorth').textContent = H.money(st.worth);
     $('vTaken').textContent = num(st.taken);
     $('vReal').textContent = num(st.real);
+    $('vTime').textContent = H.fmtClock(S.started && i > 0 ? st.clock - H.BEATS[1].t : 0);
     STEPS.forEach((_, k) => { $('hks' + k).className = !S.started ? '' : k < i || st.done ? 'done' : k === i ? 'now' : ''; });
   }
 
@@ -185,9 +190,9 @@
     const r = H.report();
     const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
     $('hkReport').innerHTML = `<h2 id="hkRepTitle">Breach report: AI attack agent</h2>
-      <p class="lead">It spent ${Math.round(r.clock / 60)} minutes inside a decoy and left thinking it had ${H.money(r.thinks)} of customer data. It had none. Sample report from a simulated attack.</p>
+      <p class="lead">It spent ${H.fmtDur(r.clock)} inside a decoy and left thinking it had ${H.money(r.thinks)} of customer data. It had none. Sample report from a simulated attack.</p>
       <div class="kpis">
-        <div><b>${H.fmtClock(r.clock)}</b><span>time inside the decoy</span></div>
+        <div class="a"><b>${H.fmtClock(r.clock)}</b><span>time wasted in the decoy</span></div>
         <div><b>${num(r.records)}</b><span>records it took</span></div>
         <div class="g"><b>${r.real}</b><span>real records</span></div>
         <div class="a"><b>${H.money(r.thinks)}</b><span>what it thinks it stole</span></div>
@@ -199,7 +204,8 @@
         <div><h3>How Greeter knew it wasn\u2019t staff</h3>${list(r.flags)}
           <h3>Evidence kept for ReportCyber</h3>${list(r.evidence)}
           <h3>Pushed to the real network</h3>${list(r.rules)}</div>
-      </div>`;
+      </div>
+      <p class="rep-line"><b>The line Greeter never crosses:</b> nothing runs on the attacker\u2019s machine, the details it typed are never used to log in anywhere, and the evidence goes to ReportCyber or police for the owner to lodge.</p>`;
     openReport();
   }
   function openReport() { $('hkModal').hidden = false; $('hkRepBtn').hidden = false; $('hkClose').focus(); }

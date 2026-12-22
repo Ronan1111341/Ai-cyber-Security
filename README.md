@@ -38,6 +38,8 @@ AI attack agents don't get tired, don't get bored and try thousands of leaked pa
 - A slow-motion welcome follows: a security check, an account setup form, a "password applies in up to 5 minutes" wait, a VPN refusal and a policy sign-off. Each step buys time and collects details.
 - Staff data sits across 40 servers, each shown as a nameless symbol. Every staff member is assigned one and remembers it as a picture, and the grid is shuffled at every sign-in. "Default" is a trap, and a wrong symbol never shows an error, it just serves fakes.
 
+- When they download, a tarpit slows the link to a crawl and makes it drop out like a weak connection, so they wait hours for junk instead of moving on.
+
 ### 4. Give them junk they can't sort
 
 - 9,999 fake records for every real one.
@@ -70,7 +72,7 @@ A simulated AI attack agent breaks into a made-up Australian logistics company, 
 | 7. 5-minute wait | "Applying your password." Greeter builds fake data shaped to what it searched for. |
 | 8. VPN refused | It reconnects and gives away a second address. |
 | 9. Policy | 2,400 words accepted in 0.4 seconds. |
-| 10. Download | Files tick down at a believable speed, every one with a hidden beacon. |
+| 10. Download | A tarpit: the download starts fast, then slows to a crawl and drops out like a weak link, so the agent waits over 3 hours for junk. Every file carries a hidden beacon. |
 | 11. The reveal | 40,000 records taken, none real. At most 1 in 10,000 could ever be real. Worth about $0. |
 
 Two gauges show what the agent thinks it stole (rising to $1.6 million) against what it is really worth ($0). At the end a breach report pops up: the passive defences that worked without anyone acting, how Greeter knew it wasn't staff, the evidence kept for ReportCyber and the rules pushed to the real network. All figures are made-up samples.
