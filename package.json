@@ -1,0 +1,8 @@
+{
+  "name": "greeter-demo",
+  "version": "1.0.0",
+  "description": "A simulated demo of Greeter, an AI cyber deception system that routes intruders into a twin business. Made-up data, no real network.",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "private": true
+}

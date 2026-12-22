@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber safety in the AI age: let them in, give them nothing</title>
+  <meta name="claude:search" content="Cyber safety in the AI age: a simulated demo of what a business can do against AI-world hackers. It plays an AI attack agent breaking in, side by side with the made-up company sign-in screens and the defender Greeter, which lets it into a decoy, slows it down and leaves it holding junk. A second view replays a visit on a network map. A deception and honeypot security explainer with made-up data.">
+  <meta name="description" content="Cyber safety in the AI age: what a business can do against AI-world hackers, shown as a simulated demo of Greeter. Made-up data, no real network.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cyber safety in the AI age: let them in, give them nothing">
+  <meta property="og:description" content="What a business can do against AI-world hackers: watch a simulated AI attack agent break in, side by side with the company screens and the defender, and leave with nothing real. Runs in the browser.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/hack.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="assets/favicon.svg" alt="" width="34" height="34"><b>Greeter</b><span>Cyber safety in the AI age</span></div>
+    <nav class="tabs" aria-label="Views">
+      <a href="#hack" id="tabHack" aria-current="page">AI hack, side by side</a>
+      <a href="#replay" id="tabReplay">Visit replay</a>
+    </nav>
+  </header>
+  <p class="sim">Simulation. The company, attackers, addresses, figures and data are all made up, and nothing here touches a real network. <span id="blurb"></span></p>
+
+  <section id="viewHack" class="hk">
+    <div class="hk-top">
+      <div><h1>Cyber safety in the AI age: <em>let them in, give them nothing</em></h1><p class="hk-sub" id="hkPitch"></p></div>
+      <div class="hk-ctrl">
+        <button class="ghost" id="hkPrev" aria-label="Previous step">&lsaquo;</button>
+        <button class="run" id="hkRun"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4.5v15l12-7.5z"/></svg><span>Watch the AI hack</span></button>
+        <button class="ghost" id="hkNext" aria-label="Next step">&rsaquo;</button>
+        <button class="ghost" id="hkSpeed" title="Speed">1&times;</button>
+      </div>
+    </div>
+    <ul class="hk-do">
+      <li><b>Sign in with a key, not a password</b>A touch on a hardware key, again for big downloads, and short sessions.</li>
+      <li><b>Real data in the cloud, decoys on site</b>Greeter guards both doors.</li>
+      <li><b>Say yes, then slow them down</b>Suspicious sign-ins go into a decoy and wait.</li>
+      <li><b>Give them junk they can&rsquo;t sort</b>9,999 fakes for every real record.</li>
+      <li><b>Make every record a tripwire</b>Any fake that turns up later traces back.</li>
+    </ul>
+    <ol class="hk-steps" id="hkSteps"></ol>
+    <div class="hk-panes">
+      <div class="pane term-pane">
+        <div class="pane-hd"><span class="dots"><i></i><i></i><i></i></span><span>What the hacker&rsquo;s AI sees</span><span class="clk">visit <b id="hkClock">00:00</b></span></div>
+        <div class="term" id="hkTerm"></div>
+      </div>
+      <div class="pane site-pane">
+        <div class="pane-hd light"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="hkUrl"></span><span class="pv">what a person would see</span></div>
+        <div class="site" id="hkSite"></div>
+      </div>
+      <div class="pane gr-pane">
+        <div class="pane-hd"><img src="assets/favicon.svg" alt="" width="16" height="16"><span>What Greeter sees</span><span class="clk" id="grState">watching the door</span></div>
+        <div class="gr">
+          <div class="gr-top">
+            <div><span>sign-in risk</span><b id="grRisk">0</b></div>
+            <div><span>sure it&rsquo;s an AI agent</span><b id="grConf">0%</b><div class="gbar g"><i id="grConfBar"></i></div></div>
+          </div>
+          <div class="gr-chips"><span id="grDecoy">session: normal</span><span id="grSeal">real systems: open</span><span id="grBeac">beacons: 0</span></div>
+          <h4>Signs it isn&rsquo;t staff</h4><ul class="gr-flags" id="grFlags"></ul>
+          <h4>Live log</h4><ol class="gr-log" id="grLog"></ol>
+        </div>
+      </div>
+    </div>
+    <div class="hk-cap" aria-live="polite"><p class="say" id="hkSay"></p><p class="behind"><b>Greeter:</b> <span id="hkBehind"></span></p></div>
+    <div class="hk-gauge">
+      <div class="gb"><span>What the AI thinks it stole</span><div class="gbar"><i id="gThinks"></i></div><b id="vThinks">$0</b></div>
+      <div class="gb"><span>What it&rsquo;s really worth</span><div class="gbar g"><i id="gWorth"></i></div><b class="ok" id="vWorth">$0</b></div>
+      <div class="gs"><span>records taken <b id="vTaken">0</b></span><span>real records <b class="ok" id="vReal">0</b></span></div>
+    </div>
+    <section class="card hk-report" id="hkReport" hidden></section>
+  </section>
+
+  <div id="viewReplay" hidden>
+  <div class="rp-bar">
+      <div class="seg" role="radiogroup" aria-label="Intruder type">
+        <button role="radio" aria-checked="true" data-k="human" id="kHuman">Human attacker</button>
+        <button role="radio" aria-checked="false" data-k="ai" id="kAi">AI agent</button>
+      </div>
+      <button class="run" id="runBtn"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4.5v15l12-7.5z"/></svg><span>Run simulated intrusion</span></button>
+      <button class="ghost" id="speedBtn" title="Replay speed">1×</button>
+      <button class="ghost" id="resetBtn">Reset</button>
+  </div>
+  <main>
+    <section class="grid">
+      <article class="card map">
+        <div class="hd"><h2>Front door entrance</h2><span class="clock" title="Time the intruder has spent inside">visit <b id="clock">00:00</b></span></div>
+        <svg id="net" viewBox="0 0 640 330" role="img" aria-label="Network map: real systems on the left, Greeter at the door, the twin business on the right"></svg>
+        <p class="note" id="note">Press Run simulated intrusion to replay a visit.</p>
+      </article>
+
+      <article class="card tl">
+        <div class="hd"><h2>Timeline of the intruder's visit</h2></div>
+        <ol id="timeline"></ol>
+      </article>
+
+      <div class="side">
+        <article class="card prof">
+          <div class="hd"><h2>Building up</h2><span class="who" id="who"></span></div>
+          <dl id="profile"></dl>
+          <div class="conf"><span>confidence</span><div class="bar"><i id="confBar"></i></div><b id="confNum">0%</b></div>
+        </article>
+        <article class="card rec">
+          <div class="hd"><h2>Fake records taken</h2></div>
+          <div class="recrow"><div><div class="beacons" id="beacons"></div><small>beacon files taken</small></div><b class="count" id="recNum">0</b></div>
+          <div class="facts"><span>real data reached <b class="ok">0</b></span><span>trickle <b id="rate">throttled</b></span></div>
+          <ul class="calls" id="calls"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="intr">
+      <div class="hd"><h2>What the intruder sees</h2><span>served live from the twin business</span>
+        <span class="nav"><button class="ghost sm" id="prevS" aria-label="Previous screen">‹</button><button class="ghost sm" id="nextS" aria-label="Next screen">›</button></span></div>
+      <div class="strip" id="strip"></div>
+    </section>
+
+    <section class="card report" id="report" hidden></section>
+
+
+  </main>
+  </div>
+
+  <div class="wrap">
+    <section class="line">
+      <h2>The line Greeter never crosses</h2>
+      <ul>
+        <li><b>Nothing runs on the intruder's machine.</b> Beacon files only call home when opened, like any linked document.</li>
+        <li><b>Their details are never used.</b> Passwords, emails and phone numbers they enter are recorded, never used to log in anywhere.</li>
+        <li><b>Evidence goes to the authorities.</b> The visit report is packaged for ReportCyber or police, for the owner to lodge.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="js/sim.js"></script>
+  <script src="js/hack-sim.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/hack.js"></script>
+</body>
+</html>
