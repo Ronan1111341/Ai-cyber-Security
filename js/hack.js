@@ -25,8 +25,10 @@
   const S = { ms: 0, playing: false, started: false, done: false, speed: 1, cur: -1, termSig: '', siteSig: '', order: H.shuffle(7) };
 
   /* ---------- static parts ---------- */
-  $('hkPitch').textContent = 'What you can do against AI-world hackers. ' + H.PITCH;
-  $('hkSteps').innerHTML = STEPS.map((s, i) => `<li id="hks${i}"><button data-i="${i}" title="${esc(s)}">${i + 1}. ${esc(s)}</button></li>`).join('');
+  $('hkPitch').textContent = H.PITCH;
+  $('hkSteps').innerHTML = STEPS.map((s, i) => `<li id="hks${i}"><button data-i="${i}" title="${esc(s)}"><i>${i + 1}</i><span>${esc(s)}</span><em id="hkw${i}"></em></button></li>`).join('');
+  // Short form of time spent, for the timeline: 6 s, 5 min, 3 h 5 min.
+  const shortT = s => s < 60 ? Math.round(s) + ' s' : s < 3600 ? Math.round(s / 60) + ' min' : Math.floor(s / 3600) + ' h ' + Math.round(s / 60) % 60 + ' min';
   $('hkSite').innerHTML = `<div class="s-bar"><img src="img/logo-white.webp" alt=""><b>${esc(H.COMPANY)}</b><span>Staff portal</span></div><div class="s-scr" id="hkScreen"></div><div class="vnote" id="hkNote"></div>`;
 
   /* ---------- terminal ---------- */
@@ -164,8 +166,13 @@
     $('vWorth').textContent = H.money(st.worth);
     $('vTaken').textContent = num(st.taken);
     $('vReal').textContent = num(st.real);
-    $('vTime').textContent = H.fmtClock(S.started && i > 0 ? st.clock - H.BEATS[1].t : 0);
-    STEPS.forEach((_, k) => { $('hks' + k).className = !S.started ? '' : k < i || st.done ? 'done' : k === i ? 'now' : ''; });
+    $('vTime').textContent = H.fmtClock(S.started ? st.clock : 0);
+    STEPS.forEach((_, k) => {
+      $('hks' + k).className = !S.started ? '' : k < i || st.done ? 'done' : k === i ? 'now' : '';
+      const end = k < H.BEATS.length - 1 ? H.BEATS[k + 1].t : H.END;
+      const spent = !S.started || k > i ? null : k < i || st.done ? end - H.BEATS[k].t : st.clock - H.BEATS[k].t;
+      $('hkw' + k).textContent = spent == null || (k === H.BEATS.length - 1) ? '' : '+' + shortT(spent);
+    });
   }
 
   function drawGreeter(i, p) {

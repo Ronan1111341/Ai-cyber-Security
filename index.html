@@ -42,14 +42,10 @@
         <button class="ghost" id="hkRepBtn" hidden>Breach report</button>
       </div>
     </div>
-    <ul class="hk-do">
-      <li><b>Sign in with a key, not a password</b>A touch on a hardware key, again for big downloads, and short sessions.</li>
-      <li><b>Real data in the cloud, decoys on site</b>Greeter guards both doors.</li>
-      <li><b>Say yes, then slow them down</b>Suspicious sign-ins go into a decoy and wait.</li>
-      <li><b>Give them junk they can&rsquo;t sort</b>9,999 fakes for every real record.</li>
-      <li><b>Make every record a tripwire</b>Any fake that turns up later traces back.</li>
-    </ul>
-    <ol class="hk-steps" id="hkSteps"></ol>
+    <div class="hk-tl">
+      <ol class="hk-steps" id="hkSteps"></ol>
+      <div class="hk-waste"><span>attacker time wasted</span><b id="vTime">0:00</b></div>
+    </div>
     <div class="hk-panes">
       <div class="pane term-pane">
         <div class="pane-hd"><span class="dots"><i></i><i></i><i></i></span><span>What the hacker&rsquo;s AI sees</span><span class="clk">visit <b id="hkClock">00:00</b></span></div>
@@ -72,11 +68,13 @@
         </div>
       </div>
     </div>
-    <div class="hk-cap" aria-live="polite"><p class="say" id="hkSay"></p><p class="behind"><b>Greeter:</b> <span id="hkBehind"></span></p></div>
-    <div class="hk-gauge">
-      <div class="gb"><span>What the AI thinks it stole</span><div class="gbar"><i id="gThinks"></i></div><b id="vThinks">$0</b></div>
-      <div class="gb"><span>What it&rsquo;s really worth</span><div class="gbar g"><i id="gWorth"></i></div><b class="ok" id="vWorth">$0</b></div>
-      <div class="gs"><span>time wasted <b id="vTime">00:00</b></span><span>records taken <b id="vTaken">0</b></span><span>real records <b class="ok" id="vReal">0</b></span></div>
+    <div class="hk-bottom">
+      <div class="hk-cap" aria-live="polite"><p class="say" id="hkSay"></p><p class="behind"><b>Greeter:</b> <span id="hkBehind"></span></p></div>
+      <div class="hk-gauge">
+        <div class="gb"><span>What the AI thinks it stole</span><div class="gbar"><i id="gThinks"></i></div><b id="vThinks">$0</b></div>
+        <div class="gb"><span>What it&rsquo;s really worth</span><div class="gbar g"><i id="gWorth"></i></div><b class="ok" id="vWorth">$0</b></div>
+        <div class="gs"><span>records taken <b id="vTaken">0</b></span><span>real records <b class="ok" id="vReal">0</b></span></div>
+      </div>
     </div>
     <div class="hk-modal" id="hkModal" hidden>
       <div class="hk-dlg" role="dialog" aria-modal="true" aria-labelledby="hkRepTitle">
