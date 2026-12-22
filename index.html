@@ -9,6 +9,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Cyber safety in the AI age: let them in, give them nothing">
   <meta property="og:description" content="What a business can do against AI-world hackers: watch a simulated AI attack agent break in, side by side with the company screens and the defender, and leave with nothing real. Runs in the browser.">
+  <meta property="og:url" content="https://ronan1111341.github.io/Ai-cyber-Security/">
+  <meta property="og:image" content="https://ronan1111341.github.io/Ai-cyber-Security/docs/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +39,7 @@
         <button class="run" id="hkRun"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4.5v15l12-7.5z"/></svg><span>Watch the AI hack</span></button>
         <button class="ghost" id="hkNext" aria-label="Next step">&rsaquo;</button>
         <button class="ghost" id="hkSpeed" title="Speed">1&times;</button>
+        <button class="ghost" id="hkRepBtn" hidden>Breach report</button>
       </div>
     </div>
     <ul class="hk-do">
@@ -72,7 +78,12 @@
       <div class="gb"><span>What it&rsquo;s really worth</span><div class="gbar g"><i id="gWorth"></i></div><b class="ok" id="vWorth">$0</b></div>
       <div class="gs"><span>records taken <b id="vTaken">0</b></span><span>real records <b class="ok" id="vReal">0</b></span></div>
     </div>
-    <section class="card hk-report" id="hkReport" hidden></section>
+    <div class="hk-modal" id="hkModal" hidden>
+      <div class="hk-dlg" role="dialog" aria-modal="true" aria-labelledby="hkRepTitle">
+        <button class="ghost hk-x" id="hkClose" aria-label="Close the breach report">&times;</button>
+        <div id="hkReport"></div>
+      </div>
+    </div>
   </section>
 
   <div id="viewReplay" hidden>

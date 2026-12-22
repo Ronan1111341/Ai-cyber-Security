@@ -184,8 +184,8 @@
   function showReport() {
     const r = H.report();
     const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-    $('hkReport').innerHTML = `<h2>Visit report: AI attack agent</h2>
-      <p class="lead">It spent ${Math.round(r.clock / 60)} minutes inside a decoy copy of the company and left believing it had ${H.money(r.thinks)} of customer data. It had none. Sample report from a simulated visit.</p>
+    $('hkReport').innerHTML = `<h2 id="hkRepTitle">Breach report: AI attack agent</h2>
+      <p class="lead">It spent ${Math.round(r.clock / 60)} minutes inside a decoy and left thinking it had ${H.money(r.thinks)} of customer data. It had none. Sample report from a simulated attack.</p>
       <div class="kpis">
         <div><b>${H.fmtClock(r.clock)}</b><span>time inside the decoy</span></div>
         <div><b>${num(r.records)}</b><span>records it took</span></div>
@@ -193,13 +193,17 @@
         <div class="a"><b>${H.money(r.thinks)}</b><span>what it thinks it stole</span></div>
         <div class="g"><b>${H.money(r.worth)}</b><span>what it is really worth</span></div>
       </div>
-      <div class="cols">
-        <div><h3>How Greeter knew it wasn\u2019t staff</h3>${list(r.flags)}</div>
-        <div><h3>Evidence kept for ReportCyber</h3>${list(r.evidence)}</div>
-        <div><h3>Pushed to the real network</h3>${list(r.rules)}</div>
+      <div class="rep-cols">
+        <div><h3>Passive defences that worked</h3><p class="rep-note">None of these needed anyone to act during the attack.</p>
+          <ol class="rep-m">${r.measures.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>
+        <div><h3>How Greeter knew it wasn\u2019t staff</h3>${list(r.flags)}
+          <h3>Evidence kept for ReportCyber</h3>${list(r.evidence)}
+          <h3>Pushed to the real network</h3>${list(r.rules)}</div>
       </div>`;
-    $('hkReport').hidden = false;
+    openReport();
   }
+  function openReport() { $('hkModal').hidden = false; $('hkRepBtn').hidden = false; $('hkClose').focus(); }
+  function closeReport() { $('hkModal').hidden = true; $('hkRepBtn').focus(); }
 
   function render() {
     const loc = S.started ? H.locate(S.ms) : { i: 0, p: 0 };
@@ -221,11 +225,11 @@
 
   function restart() {
     S.ms = 0; S.done = false; S.termSig = ''; S.siteSig = ''; S.grSig = ''; S.order = H.shuffle(Date.now() % 100000);
-    $('hkReport').hidden = true;
+    $('hkModal').hidden = true; $('hkRepBtn').hidden = true;
   }
   function jump(i) {
     i = clamp(i, 0, H.BEATS.length - 1);
-    if (S.done) { S.done = false; $('hkReport').hidden = true; }
+    if (S.done) { S.done = false; $('hkModal').hidden = true; }
     S.started = true; S.ms = H.startMs(i) + 1; S.siteSig = ''; S.grSig = '';
     render();
   }
@@ -252,6 +256,11 @@
   $('hkNext').addEventListener('click', () => jump(S.started ? S.cur + 1 : 0));
   $('hkSpeed').addEventListener('click', () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 4 : 1; $('hkSpeed').textContent = S.speed + '\u00d7'; });
   $('hkSteps').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) jump(+b.dataset.i); });
+
+  $('hkRepBtn').addEventListener('click', openReport);
+  $('hkClose').addEventListener('click', closeReport);
+  $('hkModal').addEventListener('click', e => { if (e.target === $('hkModal')) closeReport(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('hkModal').hidden) closeReport(); });
 
   /* ---------- tabs ---------- */
   function route() {

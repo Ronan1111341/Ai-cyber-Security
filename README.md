@@ -2,6 +2,10 @@
 
 **What a business can do against AI-world hackers, shown as a simulated demo of Greeter.**
 
+**▶ [Try the live demo](https://ronan1111341.github.io/Ai-cyber-Security/)** · it runs in your browser, no install.
+
+![Cyber safety in the AI age: let them in, give them nothing](docs/social-preview.jpg)
+
 > Intruders aren't blocked at the door. They get junk, and at worst one real record in 10,000, while we study them.
 
 AI attack agents don't get tired, don't get bored and try thousands of leaked passwords a minute. Blocking them at the door just sends them to the next door. This demo shows a different plan: make sign-in hard to fake, then let anything suspicious in, on purpose, to a decoy that wastes its time, feeds it junk it can't sort and turns every stolen record into a tripwire.
@@ -69,7 +73,7 @@ A simulated AI attack agent breaks into a made-up Australian logistics company, 
 | 10. Download | Files tick down at a believable speed, every one with a hidden beacon. |
 | 11. The reveal | 40,000 records taken, none real. At most 1 in 10,000 could ever be real. Worth about $0. |
 
-Two gauges show what the agent thinks it stole (rising to $1.6 million) against what it is really worth ($0). A visit report at the end lists how Greeter knew it wasn't staff, the evidence kept for ReportCyber and the rules pushed to the real network. All figures are made-up samples.
+Two gauges show what the agent thinks it stole (rising to $1.6 million) against what it is really worth ($0). At the end a breach report pops up: the passive defences that worked without anyone acting, how Greeter knew it wasn't staff, the evidence kept for ReportCyber and the rules pushed to the real network. All figures are made-up samples.
 
 ### Visit replay
 

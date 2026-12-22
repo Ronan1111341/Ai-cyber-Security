@@ -147,6 +147,15 @@
       clock: END, records: RECORDS, real: 0, thinks: RECORDS * PER_RECORD, worth: 0,
       flags: FLAGS.slice(),
       evidence: ['2 addresses from 2 cloud providers', 'Recovery email and phone, matching 3 earlier visits', 'Full recording of the visit', '40,000 beacon-tagged fake records'],
+      measures: [
+        ['Decoy at the door', 'Let in, but into a decoy copy of the company. The real systems were never reachable.'],
+        ['Slow-motion welcome', 'A security check, a setup form, a 5-minute wait, a VPN refusal and a policy screen held it for almost 6 minutes and gave away two addresses and its contact details.'],
+        ['40 nameless symbols', 'It took Default. A wrong guess never shows an error, it only serves fakes.'],
+        ['Hardware key', 'No key from a staff desk, so every answer it got was fake.'],
+        ['Contact details locked', 'Phone and email are encrypted and padded to one length in every record, so nothing could be read or sorted.'],
+        ['9,999 fakes per real record', 'Even if every other layer failed, at most 1 record in 10,000 could be real.'],
+        ['A beacon in every record', 'Any record that turns up later traces back to this visit.']
+      ],
       rules: ['Blocked both addresses on the real network', 'Reset j.taylor\u2019s real password and checked the account', 'Added the agent\u2019s timing pattern to sign-in scoring']
     };
   }
